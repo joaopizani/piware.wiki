@@ -10,3 +10,11 @@ Before Thesis Proposal
   * Parametric Higer-Order Abstract Syntax -- Adam Chlipala
   * (Review) Agda tutorial -- Maybe...
   * Agda Coinductive
+
+### To discuss
+
+  * Work packages from the proposal
+      + Adapt/adopt one as goal for M.Sc project
+      + Could we take WP1
+  * Approach for solving observable sharing
+      + Promising but based on solid tech...
