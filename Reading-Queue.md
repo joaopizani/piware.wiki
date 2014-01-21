@@ -6,8 +6,8 @@ Before Thesis Proposal
   * ~~NWO research grant~~
   * ~~Constructive programming - Martin Löf~~
   * ~~Observable sharing for functional circuit description~~
-  * Type-safe Observable Sharing in Haskell -- Andy Gill
-  * Parametric Higer-Order Abstract Syntax -- Adam Chlipala
+  * ~~Type-safe Observable Sharing in Haskell -- Andy Gill~~
+  * ~~Parametric Higer-Order Abstract Syntax -- Adam Chlipala~~
   * (Review) Agda tutorial -- Maybe...
   * Agda Coinductive
 
