@@ -11,10 +11,8 @@ Before Thesis Proposal
   * (Review) Agda tutorial -- Maybe...
   * Agda Coinductive
 
-### To discuss
+Technical Review
+----------------
 
-  * Work packages from the proposal
-      + Adapt/adopt one as goal for M.Sc project
-      + Could we take WP1
-  * Approach for solving observable sharing
-      + Promising but based on solid tech...
+  * [Brutal Meta-introduction to Dependent Types in Agda](http://oxij.org/note/BrutalDepTypes/)
+  * [Agda Tutorial](http://people.inf.elte.hu/divip/AgdaTutorial/Index.html)
