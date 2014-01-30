@@ -1,5 +1,3 @@
-## Research Project Application Form
-
 ### Student
 
   * **Name of M.Sc programme:** Computing Science
