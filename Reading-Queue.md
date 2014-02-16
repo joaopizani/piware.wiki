@@ -16,3 +16,12 @@ Technical Review
 
   * [Brutal Meta-introduction to Dependent Types in Agda](http://oxij.org/note/BrutalDepTypes/)
   * [Agda Tutorial](http://people.inf.elte.hu/divip/AgdaTutorial/Index.html)
+
+
+Solutions
+---------
+
+  * Abstract Syntax Graphs for DSLs - Bruno Oliveira
+  * Parametric Higher-Order Abstract Syntax - Adam Chlipala
+  * Names for Free - Jean-Philippe Bernardy
+  * Beating the Productivity Checker - Nils Andersson
