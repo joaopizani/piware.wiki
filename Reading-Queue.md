@@ -16,7 +16,7 @@ Technical Review
 
   * [Brutal Meta-introduction to Dependent Types in Agda](http://oxij.org/note/BrutalDepTypes/)
   * [Agda Tutorial](http://people.inf.elte.hu/divip/AgdaTutorial/Index.html)
-
+  * [The view from the left - Conor McBride](http://strictlypositive.org/view.ps.gz)
 
 Solutions
 ---------
