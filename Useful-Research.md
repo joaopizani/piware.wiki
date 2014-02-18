@@ -6,6 +6,10 @@ Also ensures the well-typedness of the EDSL, using the host language's type syst
 
 [Paper (Bruno Oliveira, Andres Lőh)](http://dx.doi.org/10.1145/2426890.2426909)
 
+#### Questions / remarks
+
+  * Typed ASG with Vec in the LetRec constructor
+
 
 ### Structured Graphs
 

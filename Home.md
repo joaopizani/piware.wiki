@@ -16,3 +16,13 @@ Technologies and research we are going to possibly use in the design of the EDSL
 
 ### Planning
 
+  * "Core" language with PHOAS / ASG / etc
+      + Simulation / eval for this core language
+
+  * Proving circuit correctness / properties
+      + What kind of property?
+          - Properties involving the evaluated circuits?
+      + How to **specify** a circuit's behaviour
+          - Do something like Coquet ("evaluating" circuit is equal to a high-level function)?
+          - How this approach tie to the technologies / approach chosen?
+
