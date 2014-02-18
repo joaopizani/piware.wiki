@@ -16,13 +16,21 @@ Technologies and research we are going to possibly use in the design of the EDSL
 
 ### Planning
 
-  * "Core" language with PHOAS / ASG / etc
-      + Simulation / eval for this core language
+  1. Lava-like _exclusively combinational_ EDSL, circuits with _monomorphic_ IO pins (Stage1)
+       + Keeping track and matching IO pin sizes using dependent types
+       + Constructors taking "circuits" as inputs and producing circuits
+       + Evaluator for this simple EDSL (simulation)
 
-  * Proving circuit correctness / properties
-      + What kind of property?
-          - Properties involving the evaluated circuits?
-      + How to **specify** a circuit's behaviour
-          - Do something like Coquet ("evaluating" circuit is equal to a high-level function)?
-          - How this approach tie to the technologies / approach chosen?
+  2. Proving Stage1 circuits's correctness
+       + Coquet-like proofs, evaluating a circuit converts it to a function on `Word`s.
+
+  3. Making Stage1 circuits's IO pins more generic
+       + Something along the lines of ad-hoc polymorphism to guarantee isomorphisms to binary words
+
+  4. Integrating recursion / making possible to model sequential circuits (Stage2)
+       + Use some form of Streams / coinductive types to model circuit IO pins
+       + Extra constructors for "fundamental" sequential constructs (flip-flop?)
+
+  5. Proving Stage2 circuits's correctness
+       + Using coinduction as proof principle.
 
