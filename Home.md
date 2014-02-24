@@ -16,21 +16,12 @@ Technologies and research we are going to possibly use in the design of the EDSL
 
 ### Planning
 
-  1. Lava-like _exclusively combinational_ EDSL, circuits with _monomorphic_ IO pins (Stage1)
-       + Keeping track and matching IO pin sizes using dependent types
-       + Constructors taking "circuits" as inputs and producing circuits
-       + Evaluator for this simple EDSL (simulation)
+  1. **[[Stage1]]**: Lava-like _exclusively combinational_ EDSL, monomorphic IO pins
+       * Proving correctness of Stage1 circuits
 
-  2. Proving Stage1 circuits's correctness
-       + Coquet-like proofs, evaluating a circuit converts it to a function on `Word`s.
+  2. **[[Stage2]]**: Circuit type _polymorphic_ over the type of values _carried in_ the wires
+       * Possibly adapt proofs / lemmas / etc.
 
-  3. Making Stage1 circuits's IO pins more generic
-       + Something along the lines of ad-hoc polymorphism to guarantee isomorphisms to binary words
-
-  4. Integrating recursion / making possible to model sequential circuits (Stage2)
-       + Use some form of Streams / coinductive types to model circuit IO pins
-       + Extra constructors for "fundamental" sequential constructs (flip-flop?)
-
-  5. Proving Stage2 circuits's correctness
-       + Using coinduction as proof principle.
+  3. **[[Stage3]]**: Integrate recursion / make possible sequential circuits
+       * Model IO with Streams / coinduction
 
