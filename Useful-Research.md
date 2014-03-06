@@ -1,3 +1,39 @@
+## Queue
+
+  * [The view from the left - Conor McBride](http://strictlypositive.org/view.ps.gz)
+  * Beating the Productivity Checker - Nils Andersson
+  * ~~Names for Free - Jean-Philippe Bernardy~~
+  * ~~Abstract Syntax Graphs for DSLs - Bruno Oliveira~~
+  * ~~Constructive programming - Martin Löf~~
+  * ~~Observable sharing for functional circuit description~~
+  * ~~Type-safe Observable Sharing in Haskell -- Andy Gill~~
+  * ~~Parametric Higer-Order Abstract Syntax -- Adam Chlipala~~
+  * ~~NWO research grant~~
+
+  * Agda Coinductive (some tutorial)
+  * ~~[Agda Tutorial](http://people.inf.elte.hu/divip/AgdaTutorial/Index.html)~~
+  * ~~[Brutal Meta-introduction to Dependent Types in Agda](http://oxij.org/note/BrutalDepTypes/)~~
+
+
+
+## Summaries, etc.
+
+
+### Names for free
+
+  * Term type similar to the "well-scoped" lambda calculus defined in the Agda exercise
+  * Type of free variables represent the context in which they are meaningful
+
+  * The paper models the **untyped** lambda calculus. Differences with typed?
+
+  * Helps with a good compromise between ease of representation ("De Bruijn"-like indices)
+    and ease-of-use (named meta-language binders). BUT:
+      + How would the representation of sharing work?
+      + Similarly, how about recursion?
+
+  * Should we try and attempt a Hardware DSL using these ideas, or keep the nameless approach?
+
+
 ### Abstract Syntax Graphs
 
 A representation for Embedded Domain-Specific Languages.

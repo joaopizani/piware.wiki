@@ -4,12 +4,9 @@ Wiki of my master's thesis project, entitled
 ### Proposal
 [[Application Form|Research-Project-Application-form]]
 
-### Reading
-[[Reading Queue|Reading-Queue]]
+### Literature
 
-### Useful research
-
-Technologies and research we are going to possibly use in the design of the EDSL:
+Technologies and research related to the questions addressed in the project:
 
 [[Useful Research|Useful-Research]]
 
