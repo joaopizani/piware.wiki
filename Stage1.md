@@ -97,3 +97,14 @@ data ℂ (α : Set) : Wires → Wires → Set where
 ```
 
 Roughly, the constructors of `ℂ` can be split in two groups:
+
+  * Computational _primitives_
+  * Structural _combinators_
+
+In the above excerpt, the computational primitives would be `Not`, `And` as well as `Or`.
+These circuits are "atomic", they are not formed by any sub-circuits.
+The set of computational primitives for the circuit datatype might changes as the project evolves,
+but they should satisfy the laws of boolean algebra.
+Note, though, that the `ℂ` definition is parameterized by a type `α`,
+so the computational primitives need not necessarily range over boolean values.
+They could also, for example, range over some form of multi-valued logic.

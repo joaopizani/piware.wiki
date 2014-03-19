@@ -11,7 +11,7 @@ Technologies and research related to the questions addressed in the project:
 [[Useful Research|Useful-Research]]
 
 
-### Planning
+### Documentation / Planning
 
   1. **[[Stage1]]**: _Exclusively combinational_ EDSL, monomorphic IO pins
        * Proving correctness of Stage1 circuits
