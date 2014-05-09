@@ -1,5 +1,5 @@
-Stage3: Recursive / sequential circuits
----------------------------------------
+Goal3: Looping / sequential circuits
+------------------------------------
 
   * Allow for modelling of sequential circuits
 

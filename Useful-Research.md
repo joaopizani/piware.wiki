@@ -1,7 +1,7 @@
 ## Queue
 
   * [The view from the left - Conor McBride](http://strictlypositive.org/view.ps.gz)
-  * Beating the Productivity Checker - Nils Andersson
+  * ~~Beating the Productivity Checker - Nils Andersson~~
   * ~~Names for Free - Jean-Philippe Bernardy~~
   * ~~Abstract Syntax Graphs for DSLs - Bruno Oliveira~~
   * ~~Constructive programming - Martin Löf~~
