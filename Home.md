@@ -14,8 +14,8 @@ Technologies and research related to the questions addressed in the project:
 ### Documentation / Planning
 
   1. **[[Goal1]]**: _Exclusively combinational_ EDSL, monomorphic IO pins
-       * Proving correctness of Stage1 circuits
-       * Having high-level and low-level circuits, with Synthesizable typeclass
+       * Proving correctness of simple circuits
+       * Having high-level and low-level circuits, with Synthesizable typeclass "in-between"
 
   2. **[[Goal2]]**: Parameterization by atomic type, fundamental gates
        * Possibly adapt proofs / lemmas / etc.
