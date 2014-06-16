@@ -7,7 +7,7 @@ Words
 In PiWare, inputs and outputs of circuits can be modeled in two levels of abstraction:
 the _wire_ (low) level and the _structured_ (high) level.
 
-In the _wire_ level, the type of circuits inputs and outputs is always a **word**, that is,
+In the _wire_ level, the type of circuit inputs and outputs is always a **word**, that is,
 a sequence containing elements of an atomic type (a type belonging to `Atomic`).
 
 ```agda
@@ -15,11 +15,11 @@ a sequence containing elements of an atomic type (a type belonging to `Atomic`).
 𝕎 = Vec Atom
 ```
 
-Synthesizable
--------------
-
 Therefore, the _wire-level circuit type_ is parameterized only by the sizes of its input and output,
 which, intuitively, correspond to the number of "wires" that enter and leave the circuit.
+
+Synthesizable
+-------------
 
 On the _structured_ level, however, the input and output types of circuits are much more generic.
 On this level, circuits can have as input and output any type belonging to the `Synthesizable` type class.
@@ -63,8 +63,7 @@ Instance search
 
 Currently, the usage of `Synthesizable` instances to write circuit models is not as easy as we wished,
 due to the in which Agda's _instance search_ mechanism works.
-The algorithm will look for any matching (with matching type) instance defined in scope,
-but it does not perform _recursive search_.
+The algorithm will look for any matching instance defined in scope, but it does not perform _recursive search_.
 
 That implies, for example, that even if **both** the `⇓𝕎⇑-×` and `⇓𝕎⇑-𝔹` definitions are in scope,
 Agda will **not** construct atomatically the instance for `𝔹 × 𝔹`.
