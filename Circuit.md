@@ -29,15 +29,18 @@ data ℂ' : ℕ → ℕ → Set where
     _|+'_ : ∀ {i₁ i₂ o}     → ℂ' i₁ o  → ℂ' i₂ o  → ℂ' (suc (i₁ ⊔ i₂)) o
 ```
 
-The two natural numbers in `{i o : ℕ} → ℂ' i o` represent, intuitively,
+The two indices in `ℂ' : ℕ → ℕ → Set` represent, intuitively,
 how many "wires" enter and leave the circuit, respectively.
+
+The `Gate` constructor is used to make a circuit (`ℂ'`) out of a _fundamental_ gate,
+belonging to a _gate library_ defined as instance of the [[Gates]] class.
 
 An interesting constructor of `ℂ'` is `Plug`.
 Due to the fact that combinations of circuits are all _nameless_,
 sometimes we need to "adjust" the interfaces of two circuits to combine them, and that's what `Plug` does.
-For example, it can be used to "duplicate" outputs (as in `𝔹 → 𝔹 × 𝔹`)
-or for associativity changes (such as `𝔹 × (𝔹 × 𝔹) → (𝔹 × 𝔹) × 𝔹`).
-More generally, plugs are used for any sort of "rearrangement" of wires, without performing any computation.
+To construct a `Plug`-based circuit, you need to provide a function _from outputs to inputs_.
+This requirement makes short-circuits (several sources on the same load) impossible,
+and also prevents leaving inputs "floating".
 
 ### Combinational and sequential circuits ###
 
@@ -48,20 +51,21 @@ that is, take a combinational circuit and introduce a loop/delay into its struct
 This constructor is the `DelayLoop` constructor:
 
 ```agda
-DelayLoop : {i o l : ℕ} (c : ℂ' AI (i + l) (o + l)) {p : comb' c} → ℂ' AI i o
+DelayLoop : ∀ {i o l} (c : ℂ' (i + l) (o + l)) {p : comb' c} → ℂ' i o
 ```
 
 Also, we require that the circuit passed as **parameter to be combinational**,
-and that is implemented by having an (implicit) parameter of type `comb' c`.
+avoiding "nested" loops, which don't make sense
+(can always be transformed into non-nested versions).
+This requirement is enforced by having an (implicit) parameter of type `comb' c`.
 The function `comb'` is a predicate over circuits, defined as follows:
 
 ```agda
-comb' : ∀ {AI i o} → ℂ' AI i o → Set
-comb' Not           = ⊤
-comb' And           = ⊤
-comb' Or            = ⊤
-comb' (Plug f)      = ⊤
-comb' (DelayLoop c) = ⊥
+comb' : ∀ {i o} → ℂ' i o → Set
+comb' Nil           = ⊤
+comb' (Gate _)      = ⊤
+comb' (Plug _)      = ⊤
+comb' (DelayLoop _) = ⊥
 comb' (c₁ ⟫' c₂)    = comb' c₁ × comb' c₂
 comb' (c₁ |' c₂)    = comb' c₁ × comb' c₂
 comb' (c₁ |+' c₂)   = comb' c₁ × comb' c₂
@@ -69,30 +73,30 @@ comb' (c₁ |+' c₂)   = comb' c₁ × comb' c₂
 
 By defining the predicate this way, and because of the definition of `DelayLoop`, we get the following behaviour:
 
-  * The "fundamental gate constructors" (`Not`, `And`, `Or`) and `Plug` always build combinational circuits
+  * The "fundamental gate constructors" always build pure combinational circuits.
   * `DelayLoop` always builds sequential circuits, and requires a combinational parameter
   * The structural combinators "preserve" the _combinational-ness_ of their parameters
-      + A structural composition is only combinational when **all** its parts are so
+      + For ex. a structural composition is only combinational when **all** its parts are so
 
 
 Structured level
 ----------------
 
-The "high-level" circuit datatype, also known as _structured_ circuit datatype,
+The "high-level" circuit datatype (`ℂ`), also known as _structured_ circuit datatype,
 basically bundles a low-level description (in terms of gates and sizes)
 together with the respective [[Synthesizable]] instances for the input and output types.
 
 ```agda
 data ℂ (α β : Set) {i j : ℕ} : Set where
-    Mkℂ : ⦃ sα : ⇓𝕎⇑ α {i} ⦄ ⦃ sβ : ⇓𝕎⇑ β {j} ⦄ → ℂ' AI i j → ℂ α β {i} {j}
+    Mkℂ : ⦃ sα : ⇓𝕎⇑ α {i} ⦄ ⦃ sβ : ⇓𝕎⇑ β {j} ⦄ → ℂ' i j → ℂ α β {i} {j}
 ```
 
-The only constructor of this type (`Mkℂ`) takes the `⇓𝕎↑` elements as _instance arguments_,
-what tells Agda to look for elements of these types _in scope_ using _type-directed search_.
-This corresponds approximately to the instance-search mechanism of type classes in Haskell, for example.
+The only constructor of this type (`Mkℂ`) takes the `⇓𝕎↑` elements as _instance arguments_:
+this tells Agda to look for elements of these types _in scope_ using _type-directed search_.
+This corresponds approximately to the instance-search mechanism of type classes in Haskell.
 
 Together with the datatype definition, there are several "smart constructors" defined to build these
-"high-level" circuits, which correspond approximately to the constructors available on the wire level.
+"high-level" circuits, corresponding approximately to the constructors available on the low level.
 For example:
 
 ```agda
@@ -105,6 +109,6 @@ _⟫_ : ∀ {α i β j γ k} → ⦃ sα : ⇓𝕎⇑ α {i} ⦄ ⦃ sβ : ⇓�
 _⟫_ ⦃ sα ⦄ ⦃ sβ ⦄ ⦃ sγ ⦄ (Mkℂ c₁) (Mkℂ c₂) = Mkℂ ⦃ sα ⦄ ⦃ sγ ⦄ (c₁ ⟫' c₂)
 ```
 
-All of them basically use the underlying constructors at wire level,
-together with the proper `Synthesizable` instances, in order to deliver the interface over structured types.
-
+All of them basically use the underlying constructors from the low level,
+together with the proper `Synthesizable` instances,
+in order to deliver the interface over structured types.
