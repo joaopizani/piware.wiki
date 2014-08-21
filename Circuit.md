@@ -16,20 +16,17 @@ The low level is also called the "wire" level,
 and the corresponding datatype is indexed by the _sizes_ of the circuit's input and output ports.
 
 ```agda
-data ℂ' (AI : AtomInfo) : ℕ → ℕ → Set where
-    -- Fundamental gates
-    Not : ℂ' AI 1 1
-    And : ℂ' AI 2 1
-    Or  : ℂ' AI 2 1
+data ℂ' : ℕ → ℕ → Set where
+    Nil : ℂ' zero zero
+    Gate : (g# : Gates#) → ℂ' (|in| g#) (|out| g#)
+    Plug : ∀ {i o}       → (f : Fin o → Fin i) → ℂ' i o
 
-    -- Introduce loop, make sequential
-    DelayLoop : {i o l : ℕ} (c : ℂ' AI (i + l) (o + l)) {p : comb' c} → ℂ' AI i o
+    DelayLoop : ∀ {i o l} (c : ℂ' (i + l) (o + l)) {p : comb' c} → ℂ' i o
 
     -- Structure-related
-    Plug : {i o : ℕ} → (f : Fin o → Fin i) → ℂ' AI i o
-    _⟫'_ : {i m o : ℕ} → ℂ' AI i m → ℂ' AI m o → ℂ' AI i o
-    _|'_ : {i₁ o₁ i₂ o₂ : ℕ} → ℂ' AI i₁ o₁ → ℂ' AI i₂ o₂ → ℂ' AI (i₁ + i₂) (o₁ + o₂)
-    _|+'_ : {i₁ i₂ o : ℕ} → ℂ' AI i₁ o → ℂ' AI i₂ o → ℂ' AI (suc (i₁ ⊔ i₂)) o
+    _⟫'_  : ∀ {i m o}       → ℂ' i m   → ℂ' m o   → ℂ' i o
+    _|'_  : ∀ {i₁ o₁ i₂ o₂} → ℂ' i₁ o₁ → ℂ' i₂ o₂ → ℂ' (i₁ + i₂) (o₁ + o₂)
+    _|+'_ : ∀ {i₁ i₂ o}     → ℂ' i₁ o  → ℂ' i₂ o  → ℂ' (suc (i₁ ⊔ i₂)) o
 ```
 
 The two natural numbers in `{i o : ℕ} → ℂ' i o` represent, intuitively,
