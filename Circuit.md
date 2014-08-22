@@ -61,14 +61,14 @@ This requirement is enforced by having an (implicit) parameter of type `comb' c`
 The function `comb'` is a predicate over circuits, defined as follows:
 
 ```agda
-comb' : ∀ {i o} → ℂ' i o → Set
-comb' Nil           = ⊤
-comb' (Gate _)      = ⊤
-comb' (Plug _)      = ⊤
-comb' (DelayLoop _) = ⊥
-comb' (c₁ ⟫' c₂)    = comb' c₁ × comb' c₂
-comb' (c₁ |' c₂)    = comb' c₁ × comb' c₂
-comb' (c₁ |+' c₂)   = comb' c₁ × comb' c₂
+comb′ : ∀ {i o} → ℂ' i o → Set
+comb′ Nil           = ⊤
+comb′ (Gate _)      = ⊤
+comb′ (Plug _)      = ⊤
+comb′ (DelayLoop _) = ⊥
+comb′ (c₁ ⟫′ c₂)    = comb′ c₁ × comb′ c₂
+comb′ (c₁ |′ c₂)    = comb′ c₁ × comb′ c₂
+comb′ (c₁ |+' c₂)   = comb′ c₁ × comb′ c₂
 ```
 
 By defining the predicate this way, and because of the definition of `DelayLoop`, we get the following behaviour:
