@@ -58,4 +58,10 @@ For convenience, the library already provides an instance of `⇓W⇑` for boole
 ⇓W⇑-𝔹 : ⇓W⇑ 𝔹
 ⇓W⇑-𝔹 = ⇓W⇑[ singleton , head ]
 ```
+If the user wants to use, let's say, a _record_ type with Π-Ware circuits, then
+one way to write the appropriate `Synthesizable` (`⇓W⇑`) instance would be by mapping the elements
+of the record into a product and using the provided product instance.
 
+Π-Ware does not yet implement a way to _automatically_ generate instances of `⇓W⇑` for
+finite Agda datatypes _in general_, but we believe that such automation is possible
+by using Agda's _reflection_ features.
