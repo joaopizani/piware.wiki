@@ -9,10 +9,10 @@ typeclass.
 The underlying idea is that an element of an atomic type should be able to be represented in
 _digital_ logic, carried over _one_ wire and transmitted in _one_ clock cycle
 More complex data should be transmitted and operated upon by using several wires,
-or more complex transmission protocols.
+or more complex transmission protocols (over multiple clock cycles).
 
-Furthermore, apart from the underlying idea, the types that can be used as `Atom`s in Π-Ware is
-also restricted by a _practical_ concern: it needs to have a one-to-one mapping with a VHDL type.
+Furthermore, apart from the underlying idea, the types that can be used as `Atom`s in Π-Ware are
+also restricted by a _practical_ concern: they needs to have a one-to-one mapping with a VHDL type.
 These restrictions mean that, reallistically, instances of `Atomic` are going to be logic types or,
 in general, _small enumerations_.
 
