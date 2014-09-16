@@ -15,18 +15,5 @@ Technologies and research related to the questions addressed in the project:
 
 ### Documentation / Planning
 
-  1. **[[Goal1]]**: _Exclusively combinational_ EDSL, monomorphic IO pins
-       * Proving correctness of simple circuits
-       * Having high-level and low-level circuits, with Synthesizable typeclass "in-between"
-
-  2. **[[Goal2]]**: Parameterization by atomic type, fundamental gates
-       * Possibly adapt proofs / lemmas / etc.
-
-  3. **[[Goal3]]**: Integrate loops / make possible sequential circuits
-       * Model IO with Streams / coinduction
-
-  4. **[[Goal4]]**: Synthesis
-       * Describe VHDL abstract syntax
-       * From Circuit to VHDL abstract syntax
-       * VHDL abstract to VHDL concrete
-
+High-level goals of the project, along with a breakdown of tasks to achieve them,
+are found in the [[Goals]] page.
