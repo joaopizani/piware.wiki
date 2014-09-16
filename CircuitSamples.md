@@ -36,7 +36,7 @@ The `pFork×` plug has type `α → α × α` and, thus, duplicates its input.
 The architecture of the circuit becomes clear with a block diagram.
 Also notice how there is a one-to-one correspondence between the block diagram and the Π-Ware model:
 
-![Block diagram of an XOR circuit](https://raw.githubusercontent.com/joaopizani/piware-wiki/master/imgs/xor-sample.png)
+![Block diagram of an XOR circuit](imgs/xor-sample.png)
 
 Considering that plugs are just pieces of "wiring", this sample circuit (`⊻ℂ`) uses five gates:
 two copies of NOT (`¬ℂ`), two copies of AND (`∧ℂ`) and one copy of OR (`∨ℂ`).
