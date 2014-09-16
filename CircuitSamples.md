@@ -1,6 +1,9 @@
 Circuit Samples
 ===============
 
+Combinational circuits
+----------------------
+
 To give an idea on how to write circuit models in Π-Ware,
 we show and give commentary on some really simple examples of boolean circuits.
 
@@ -90,7 +93,8 @@ Also, the inductive case (`suc m`), even though it contains several associativit
 easy to understand: we just use the inductive definition (`ripple m`) along with one extra full adder.
 
 
-### Sequential circuits ###
+Sequential circuits
+-------------------
 
 The examples we have seen until now are said to be "combinational" (or "combinatorial"), which means
 their output at any given point in time is simply some function of their inputs at that time,
