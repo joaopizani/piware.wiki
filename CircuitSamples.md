@@ -89,3 +89,45 @@ Notice how the type of the adder (`ℂ (B × W × W) (W × B)`) requires both op
 Also, the inductive case (`suc m`), even though it contains several associativity plugs, is still quite
 easy to understand: we just use the inductive definition (`ripple m`) along with one extra full adder.
 
+
+### Sequential circuits ###
+
+The examples we have seen until now are said to be "combinational" (or "combinatorial"), which means
+their output at any given point in time is simply some function of their inputs at that time,
+as they do not keep any _state_.
+
+However, _state-holding_ (A.K.A _sequential_) circuits are very important in digital design: circuits implementing
+communication protocols, memory elements, etc. are all sequential.
+In Π-Ware, these circuits can be modelled by using the `DelayLoop` constructor from the
+[[low-level circuit datatype|Circuit]] (`ℂ'`).
+This constructor takes a combinational circuit as parameter, and "loops" one of its outputs back into
+one of its inputs. The corresponding semantics is that this "looped back" value is available for the
+combinational part when calculating the _next_ output value, thus the "delay" part in `DelayLoop`.
+
+It's much more convenient, though, to use a simple example of sequential circuit to see `DelayLoop` in action.
+The circuit shown below is a 1-bit binary register (`reg`).
+It takes two inputs (`input` and `load`) and produces one output.
+At any moment (clock cycle) when the `load` pin is high, the register's output will be equal to `input`,
+and the register's _internal state_ will be "set" to the value present at `input` on that moment.
+On the other hand, whenever `load` is low, the value present at `input` will be ignored
+and the register's output will reflect its internal state.
+
+```agda
+reg : ℂ (B × B) B
+reg = delayℂ comb
+    where rearrange = pSwap || pid  ⟫  pALR  ⟫  pid || pSwap
+          comb      = rearrange  ⟫  mux2to1  ⟫  pFork×
+```
+
+Notice how, in this example, we very explicitly name the combinational part of the circuit (`comb`),
+and then use the `delayℂ` _smart constructor_ to wrap this combinational part.
+There are several plugs used in the definition (`pSwap`, `pFork×`, `rearrange`, etc.),
+but the "heart" of the circuit – that is, the part that actually performs computation – is
+the `mux2to1`, used to "decide" whether to output the internal state or the current value at `input`.
+
+The block diagram of `reg` shows clearly the "loop" built by using `delayℂ`,
+along with the delay element (a clocked _latch_) inserted midway through the loop's path.
+In this diagram the `input` and `load` inputs to the circuit are labeled respectively by `i` and `ℓ`.
+
+![Block diagram of a 1-bit register](imgs/register.png)
+
