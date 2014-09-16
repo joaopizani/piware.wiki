@@ -1,4 +1,4 @@
-Purely combinational circuits (#combinational)
+Purely combinational circuits
 =============================
 
 What to do
@@ -45,7 +45,7 @@ Design notes - How it's done
 
 
 
-Parameterization (#parameterization)
+Parameterization
 ================
 
 Abstract developments using PiWare parameterized in two main ways:
@@ -70,7 +70,7 @@ Abstract developments using PiWare parameterized in two main ways:
 
 
 
-Looping / sequential circuits (#sequential)
+Looping / sequential circuits
 =============================
 
   * Allow for modelling of sequential circuits: Extend the core circuit type with some constructor(s)
@@ -97,7 +97,7 @@ Looping / sequential circuits (#sequential)
 
 
 
-Synthesis (#synthesis)
+Synthesis
 =========
 
 It should be possible for circuits described using PiWare to be _compiled_ to VHDL form.
