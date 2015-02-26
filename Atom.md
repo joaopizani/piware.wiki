@@ -11,8 +11,8 @@ _digital_ logic, carried over _one_ wire and transmitted in _one_ clock cycle
 More complex data should be transmitted and operated upon by using several wires,
 or more complex transmission protocols (over multiple clock cycles).
 
-Furthermore, apart from the underlying idea, the types that can be used as `Atom`s in Π-Ware are
-also restricted by a _practical_ concern: they needs to have a one-to-one mapping with a VHDL type.
+Furthermore, apart from the underlying idea, the types that can be used as `Atom` in Π-Ware are
+also restricted by a _practical_ concern: they need to have a one-to-one mapping with a VHDL type.
 These restrictions mean that, reallistically, instances of `Atomic` are going to be logic types or,
 in general, _small enumerations_.
 
@@ -21,13 +21,17 @@ Here we show the methods of the `Atomic` typeclass:
 ```agda
 record Atomic : Set₁ where
     field
-        Atom      : Set
-        |Atom|-1  : ℕ
-        n→atom    : Fin (suc |Atom|-1) → Atom
-        atom→n    : Atom → Fin (suc |Atom|-1)
+        Atom     : Set
+        |Atom|-1 : ℕ
+        n→atom   : Fin (suc |Atom|-1) → Atom
+        atom→n   : Atom → Fin (suc |Atom|-1)
 
-        inv-left   : ∀ i → atom→n (n→atom i) ≡ i
-        inv-right  : ∀ a → n→atom (atom→n a) ≡ a
+        inv-left  : ∀ i → atom→n (n→atom i) ≡ i
+        inv-right : ∀ a → n→atom (atom→n a) ≡ a
+
+    |Atom| = suc |Atom|-1
+    Atom#  = Fin |Atom|
+    W = Vec Atom
 ```
 
 We want our `Atomic` instance to be an _enumeration_.

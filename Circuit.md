@@ -6,81 +6,81 @@ it has a _datatype_ representing circuits.
 Furthermore, circuits in PiWare are modelled _structurally_,
 which means that circuit constructors are _structural combinators_ (sequential composition, parallel, etc.).
 
-There are two circuit datatypes, corresponding to the two levels of abstraction described in [[Synthesizable]].
+There are two circuit datatypes,
+corresponding to the two levels of abstraction described in [Synthesizable](Synthesizable.md).
 
 
-Wire level
-----------
+Sized level
+------------
 
-The low level is also called the "wire" level,
-and the corresponding datatype is indexed by the _sizes_ of the circuit's input and output ports.
+The low level is also called the "sized" level,
+as the corresponding datatype is indexed by the _sizes_ of the circuit's input and output ports.
+
+Furthermore, we distinguish between _combinational_ (stateless) and _sequential_ (stateful) circuits.
+This distinction is realized by "tagging" the circuit type with `IsComb`,
+a datatype with exactly two elements, denoting each of the possibilities.
 
 ```agda
-data ℂ' : ℕ → ℕ → Set where
-    Nil : ℂ' zero zero
-    Gate : (g# : Gates#) → ℂ' (|in| g#) (|out| g#)
-    Plug : ∀ {i o}       → (f : Fin o → Fin i) → ℂ' i o
-
-    DelayLoop : ∀ {i o l} (c : ℂ' (i + l) (o + l)) {p : comb' c} → ℂ' i o
-
-    -- Structure-related
-    _⟫'_  : ∀ {i m o}       → ℂ' i m   → ℂ' m o   → ℂ' i o
-    _|'_  : ∀ {i₁ o₁ i₂ o₂} → ℂ' i₁ o₁ → ℂ' i₂ o₂ → ℂ' (i₁ + i₂) (o₁ + o₂)
-    _|+'_ : ∀ {i₁ i₂ o}     → ℂ' i₁ o  → ℂ' i₂ o  → ℂ' (suc (i₁ ⊔ i₂)) o
+data IsComb : Set where σ ω : IsComb
 ```
 
-The two indices in `ℂ' : ℕ → ℕ → Set` represent, intuitively,
-how many "wires" enter and leave the circuit, respectively.
+Because these tags are used **very** often, we gave them one-character names:
+the letter `σ` (sigma) means "combinational", while `ω` (omega) stands for "sequential".
 
-The `Gate` constructor is used to make a circuit (`ℂ'`) out of a _fundamental_ gate,
-belonging to a _gate library_ defined as instance of the [[Gates]] class.
+_Side note:_ We chose `ω` to denote "sequential" because sequential circuits have a [simulation](Simulation.md)
+semantics defined as a function over _infinite words_ – which in mathematics is denoted as the set `Σω`
+(for some alphabet `Σ`).
 
-An interesting constructor of `ℂ'` is `Plug`.
+Very often you will write circuit descriptions that can be simulated **both** in the simple "combinational"
+way (single input → single output) **as well as** using stream-based sequential simulation.
+These cases, where the description can take any value of `IsComb`, occur so often that there's an
+_alias_ for such a circuit type:
+
+```agda
+𝐂 : ℕ → ℕ → Set
+𝐂 i o = ∀ {p} → ℂ {p} i o
+```
+
+The letter `𝐂` here is called `MATHEMATICAL BOLD CAPITAL C` and a circuit with such a type (`𝐂 i o`)
+can be used in any context, regardless of whether that context requires a combinational or sequential circuit.
+
+With the combination vs. sequential distinction clear,
+let's take a look at the sized-level circuit datatype itself (`ℂ`):
+
+```agda
+data ℂ : {p : IsComb} → ℕ → ℕ → Set where
+    Nil   : ∀ {n} → 𝐂 n zero
+    Gate  : (g# : Gates#) → 𝐂 (|in| g#) (|out| g#)
+    Plug  : ∀ {i o} → (Fin o → Fin i) → 𝐂 i o
+
+    DelayLoop : ∀ {i o l} → ℂ {σ} (i + l) (o + l) → ℂ {ω} i o
+
+    _⟫_  : ∀ {i m o p}       → ℂ {p} i m   → ℂ {p} m o   → ℂ {p} i o
+    _∥_  : ∀ {i₁ o₁ i₂ o₂ p} → ℂ {p} i₁ o₁ → ℂ {p} i₂ o₂ → ℂ {p} (i₁ + i₂) (o₁ + o₂)
+    _|+_ : ∀ {i₁ i₂ o p}     → ℂ {p} i₁ o  → ℂ {p} i₂ o  → ℂ {p} (suc (i₁ ⊔ i₂)) o
+```
+
+Apart from the `IsComb` tag (which is an _implicit_ index, guessed by Agda), `ℂ` has two other indices.
+These two natural numbers (`ℕ`) represent, intuitively, how many "wires" enter and leave the circuit.
+
+The `Nil` constructor builds an "empty" circuit, which has no outputs and can be made to have any number of inputs.
+This `Nil` circuit is _defined to perform no computation_ and can be optimized away during synthesis,
+but is useful as a _base case_ in inductively-defined circuit families.
+
+The `Gate` constructor is used to make a circuit (`ℂ`) out of a _fundamental_ gate,
+belonging to a _gate library_ defined as instance of the [Gates](Gates.md) class.
+
+An interesting constructor of `ℂ` is `Plug`.
 Due to the fact that combinations of circuits are all _nameless_,
 sometimes we need to "adjust" the interfaces of two circuits to combine them, and that's what `Plug` does.
 To construct a `Plug`-based circuit, you need to provide a function _from outputs to inputs_.
 This requirement makes short-circuits (several sources on the same load) impossible,
 and also prevents leaving inputs "floating".
 
-### Combinational and sequential circuits ###
-
-Circuits described using the `ℂ'` datatype can be combinational or sequential.
-Still, we want to disallow the construction of _combinational loops_.
-What we do to achieve this is to have **only one constructor** which can "create" a sequential circuit,
-that is, take a combinational circuit and introduce a loop/delay into its structure.
-This constructor is the `DelayLoop` constructor:
-
-```agda
-DelayLoop : ∀ {i o l} (c : ℂ' (i + l) (o + l)) {p : comb' c} → ℂ' i o
-```
-
-Also, we require that the circuit passed as **parameter to be combinational**,
-avoiding "nested" loops, which don't make sense
-(can always be transformed into non-nested versions).
-This requirement is enforced by having an (implicit) parameter of type `comb' c`.
-The function `comb'` is a predicate over circuits, defined as follows:
-
-```agda
-comb′ : ∀ {i o} → ℂ' i o → Set
-comb′ Nil           = ⊤
-comb′ (Gate _)      = ⊤
-comb′ (Plug _)      = ⊤
-comb′ (DelayLoop _) = ⊥
-comb′ (c₁ ⟫′ c₂)    = comb′ c₁ × comb′ c₂
-comb′ (c₁ |′ c₂)    = comb′ c₁ × comb′ c₂
-comb′ (c₁ |+' c₂)   = comb′ c₁ × comb′ c₂
-```
-
-By defining the predicate this way, and because of the definition of `DelayLoop`, we get the following behaviour:
-
-  * The "fundamental gate constructors" always build pure combinational circuits.
-  * `DelayLoop` always builds sequential circuits, and requires a combinational parameter
-  * The structural combinators "preserve" the _combinational-ness_ of their parameters
-      + For ex. a structural composition is only combinational when **all** its parts are so
 
 
-Structured level
-----------------
+Typed level
+-----------
 
 The "high-level" circuit datatype (`ℂ`), also known as _structured_ circuit datatype,
 basically bundles a low-level description (in terms of gates and sizes)
